@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ballGrad" x1="16" y1="14" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="65%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="#3B82F6" stroke-width="2"/>
+  <!-- Стилизованная сетка внизу -->
+  <path d="M10 47 Q32 41 54 47" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+  <path d="M14 52 Q32 47 50 52" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+  <!-- Волейбольный мяч -->
+  <circle cx="32" cy="27" r="16" fill="url(#ballGrad)" stroke="#0F172A" stroke-width="2"/>
+  <!-- Панели мяча -->
+  <path d="M32 11 C34 19 39 24 48 27" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M32 11 C27 19 27 30 32 43" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M16 27 C25 24 36 27 44 37" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M21 39 C26 33 34 31 41 33" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22 15 C26 17 29 21 31 24" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M17 31 C21 29 25 29 28 31" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+</svg>

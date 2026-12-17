@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Волейбол — Теория, тест и матрица ответов</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="images/logo.svg" alt="Логотип волейбольного мяча" width="40" height="40" />
+        <div>
+          <span class="brand-title">Волейбол</span>
+          <span class="brand-subtitle">Теория и тест • 40 вопросов</span>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Разделы сайта">
+        <button class="nav-tab is-active" data-view="theory" role="tab" aria-selected="true">
+          <span>Теория</span>
+        </button>
+        <button class="nav-tab" data-view="quiz" role="tab" aria-selected="false">
+          <span>Тест (40)</span>
+        </button>
+        <button class="nav-tab" data-view="matrix" role="tab" aria-selected="false">
+          <span>Матрица ответов</span>
+        </button>
+      </nav>
+
+      <div class="header-status">
+        <div class="status-pill" id="headerProgressPill" title="Прогресс выполнения теста">
+          Отвечено: <strong id="headerAnsweredCount">0</strong> / 40
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== Вкладка: ТЕОРИЯ ==================== -->
+    <section id="view-theory" class="view-section is-active" aria-labelledby="tab-theory">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="eyebrow">Правила ФИВБ • Игровая практика</span>
+          <h1>Теория волейбола и тест из 40 вопросов</h1>
+          <p>
+            Повторите ключевые правила подачи, расстановки и переходов по зонам 1–6,
+            функции амплуа (включая либеро), правила игры у сетки и обязанности судейской бригады.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="startQuizFromTheoryBtn">Перейти к тесту (40 вопросов)</button>
+            <button class="btn btn-secondary" id="openMatrixFromTheoryBtn">Открыть матрицу ответов</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <span class="stat-num">5</span>
+              <span class="stat-label">разделов теории</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">40</span>
+              <span class="stat-label">вопросов</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">6</span>
+              <span class="stat-label">зон площадки</span>
+            </div>
+          </div>
+        </div>
+        <figure class="hero-photo-wrap" id="heroPhotoWrap">
+          <img id="heroPhotoImg" alt="Волейбольный матч у сетки" loading="eager" />
+          <figcaption id="heroPhotoCaption">Волейбольный матч</figcaption>
+        </figure>
+      </div>
+
+      <div class="theory-layout">
+        <aside class="theory-toc" aria-label="Содержание теории">
+          <h3>Содержание</h3>
+          <ul id="theoryTocList"></ul>
+        </aside>
+
+        <div class="theory-content" id="theorySectionsContainer">
+          <!-- Генерируется из data.js + фотографии + интерактивная схема площадки -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Вкладка: ТЕСТ (40 ВОПРОСОВ) ==================== -->
+    <section id="view-quiz" class="view-section" hidden>
+      <div class="quiz-toolbar">
+        <div class="exam-info-badge">
+          <span class="exam-dot" aria-hidden="true"></span>
+          <span>Контрольный режим • правильные ответы скрыты во время и после теста</span>
+        </div>
+
+        <div class="quiz-toolbar-right">
+          <div class="timer-badge" id="timerBadge" title="Время прохождения">
+            ⏱ <span id="timerDisplay">00:00</span>
+          </div>
+          <button class="btn btn-outline-danger btn-sm" id="resetQuizBtn">Сбросить ответы</button>
+          <button class="btn btn-primary btn-sm" id="finishQuizBtn">Завершить тест</button>
+        </div>
+      </div>
+
+      <div id="quizResultBanner" class="result-banner" hidden></div>
+
+      <div class="quiz-workspace">
+        <!-- Карточка текущего вопроса -->
+        <div class="question-panel">
+          <div class="question-meta">
+            <span class="topic-chip" id="questionTopicLabel">Тема</span>
+            <div class="question-counter-wrap">
+              <span class="question-counter" id="questionCounter">Вопрос 1 из 40</span>
+              <button class="flag-btn" id="flagQuestionBtn" type="button" title="Пометить вопрос для повторной проверки">
+                ⚑ Пометить
+              </button>
+            </div>
+          </div>
+
+          <div class="progress-bar-track" aria-hidden="true">
+            <div class="progress-bar-fill" id="quizProgressBar"></div>
+          </div>
+
+          <h2 class="question-title" id="questionTitle">Текст вопроса</h2>
+
+          <div class="options-list" id="optionsList" role="radiogroup" aria-labelledby="questionTitle">
+            <!-- Варианты А, Б, В, Г -->
+          </div>
+
+          <div class="question-nav-footer">
+            <button class="btn btn-secondary" id="prevQuestionBtn">← Предыдущий</button>
+            <button class="btn btn-ghost" id="clearAnswerBtn">Очистить выбор</button>
+            <button class="btn btn-primary" id="nextQuestionBtn">Следующий →</button>
+          </div>
+        </div>
+
+        <!-- Боковая интерактивная матрица навигации (1–40) -->
+        <aside class="matrix-sidebar" aria-label="Навигационная матрица вопросов">
+          <div class="matrix-sidebar-header">
+            <h3>Матрица вопросов (1–40)</h3>
+            <span class="matrix-mini-stat" id="matrixMiniStat">0 / 40</span>
+          </div>
+
+          <div class="matrix-grid-mini" id="sidebarMatrixGrid">
+            <!-- 40 ячеек 1..40 -->
+          </div>
+
+          <div class="matrix-legend">
+            <span><i class="dot dot-current"></i> Текущий</span>
+            <span><i class="dot dot-answered"></i> Отвечен</span>
+            <span><i class="dot dot-flagged"></i> Помечен</span>
+            <span><i class="dot dot-empty"></i> Без ответа</span>
+          </div>
+
+          <button class="btn btn-secondary btn-full" id="goToFullMatrixBtn">
+            Открыть полную матрицу ответов
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== Вкладка: МАТРИЦА ОТВЕТОВ ==================== -->
+    <section id="view-matrix" class="view-section" hidden>
+      <div class="matrix-header-card">
+        <div>
+          <span class="eyebrow">Бланк ваших ответов по 40 вопросам</span>
+          <h1>Матрица ответов</h1>
+          <p id="matrixLeadText">
+            Наглядная матрица по всем 40 вопросам с вашими выбранными вариантами (А, Б, В, Г).
+            Правильные ответы не отображаются ни во время прохождения, ни после завершения теста.
+          </p>
+        </div>
+        <div class="matrix-actions">
+          <button class="btn btn-secondary btn-sm" id="printMatrixBtn">Печать бланка</button>
+          <button class="btn btn-primary btn-sm" id="backToQuizBtn">Вернуться к тесту</button>
+        </div>
+      </div>
+
+      <!-- Сводные метрики и статистика по 5 темам -->
+      <div class="analytics-grid" id="analyticsGrid">
+        <!-- Заполняется из app.js -->
+      </div>
+
+      <!-- Компактная матрица-сетка 40 ячеек (только выбор пользователя А/Б/В/Г) -->
+      <div class="card-block">
+        <div class="card-block-head">
+          <div>
+            <h2>Сводная сетка ответов (1–40)</h2>
+            <p class="muted">Нажмите на любую ячейку, чтобы перейти к вопросу в тесте.</p>
+          </div>
+          <div class="matrix-filters" role="group" aria-label="Фильтр матрицы">
+            <button class="filter-chip is-active" data-filter="all">Все (40)</button>
+            <button class="filter-chip" data-filter="answered">Отвеченные</button>
+            <button class="filter-chip" data-filter="unanswered">Без ответа</button>
+            <button class="filter-chip" data-filter="flagged">Помеченные</button>
+          </div>
+        </div>
+
+        <div class="compact-matrix-grid" id="compactMatrixGrid">
+          <!-- 40 карточек-ячеек -->
+        </div>
+      </div>
+
+      <!-- Подробная таблица (Матрица-ведомость 40 строк без ключей) -->
+      <div class="card-block">
+        <div class="card-block-head">
+          <div>
+            <h2>Подробная таблица ваших ответов</h2>
+            <p class="muted">Перечень всех 40 вопросов и зафиксированных вами вариантов ответа.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="matrix-table" id="matrixTable">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Раздел</th>
+                <th>Вопрос</th>
+                <th>Ваш ответ</th>
+                <th>Статус</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="matrixTableBody">
+              <!-- Заполняется из app.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Волейбол — справочник, тест из 40 вопросов и матрица ответов</span>
+      <span>Прогресс сохраняется автоматически в браузере</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
